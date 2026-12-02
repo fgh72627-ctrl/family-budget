@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мега Дорого Багато</title>
+<meta name="theme-color" content="#0b0712">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Багато">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Manrope:wght@400;500;600;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="gate" class="gate"><div class="gbox"><div class="crown-wrap big" data-crown></div></div></div>
+
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><div class="crown-wrap" data-crown></div><div class="bname">МЕГА ДОРОГО<br>БАГАТО</div><div class="bsub">Твой бюджет. Твой контроль.</div></div>
+    <nav class="snav" id="snav"></nav>
+    <div class="promo"><div class="crown-wrap sm" data-crown></div><div class="script">Больше денег —<br>больше возможностей!</div><svg class="promo-city" viewBox="0 0 220 90" preserveAspectRatio="xMidYMax slice"><path fill="currentColor" d="M0 90V60h12V40h10v20h8V30h14v30h6V20h10v-8h6v8h10v40h8V45h12v15h10V35h8l4-10 4 10h8v25h10V50h14v40z"/><circle cx="110" cy="68" r="7" fill="#000"/><path fill="#000" d="M98 90c0-12 5-16 12-16s12 4 12 16z"/></svg><div class="ver">v1.0.0</div></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main">
+    <header class="top">
+      <div class="scene" aria-hidden="true"><svg viewBox="0 0 900 160" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--glow)" stop-opacity=".0"/><stop offset="1" stop-color="var(--glow)" stop-opacity=".35"/></linearGradient><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--glow)"/></linearGradient></defs><rect width="900" height="160" fill="url(#sky)"/><g id="city" fill="#06030a" opacity=".95"></g><g id="cityw" fill="url(#win)"></g></svg></div>
+      <button class="burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="hello"><div class="crown-wrap xs" data-crown></div><div><h1 id="hello">Привет!</h1><p>Пусть твой бюджет всегда будет в плюсе! 💪</p></div></div>
+      <div class="tright">
+        <div class="mpick"><button class="ib" id="prev" aria-label="Прошлый месяц">‹</button><span id="mname"></span><button class="ib" id="next" aria-label="Следующий месяц">›</button></div>
+        <button class="ib" id="themeBtn" aria-label="Цветовая схема"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+        <button class="ib bell" id="bell" aria-label="Уведомления"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><b id="bellN" hidden>0</b></button>
+        <button class="avatar" id="avatar" aria-label="Настройки"><div class="crown-wrap xs" data-crown></div></button>
+      </div>
+    </header>
+    <div class="alerts card" id="alerts" hidden></div>
+    <main id="view" class="view"></main>
+    <footer class="foot"><span><i class="dot ok" id="syncDot"></i><span id="syncTxt">Синхронизация…</span></span><span class="script"><span class="crown-wrap xs" data-crown></span> Мега Дорого Багато — живи красиво!</span><span>Финансовый рост: <b id="growth">—</b></span></footer>
+  </div>
+
+  <nav class="bnav" id="bnav"></nav>
+  <button class="fab" id="fab" aria-label="Добавить запись"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+
+<div class="ov" id="ov" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

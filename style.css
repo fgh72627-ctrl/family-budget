@@ -285,3 +285,18 @@ button:focus-visible{outline:2px solid var(--goldl);outline-offset:2px}
 .ver{bottom:4px}
 @media(max-width:1280px){.ana{grid-template-columns:180px minmax(0,1fr)}}
 @media(max-width:640px){.ana{grid-template-columns:minmax(0,1fr)}.tabs button{padding:0 11px;font-size:13px}.mpick span{font-size:15px}.foot{padding-right:0}.view{padding-bottom:20px}.hello h1{font-size:20px}}
+/* scroll fixes for iPhone: drawer, modal and horizontal chip rows */
+body.lock{overflow:hidden}
+.side,.ov,.modal,.chips.scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.side>*{flex:none}
+.ov{overflow-y:auto;touch-action:pan-y}
+.modal{touch-action:pan-y}
+.chips.scroll{touch-action:pan-x}
+@media(max-width:900px){
+  .side{height:auto;height:100dvh;overflow-y:auto;touch-action:pan-y;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .side .promo{display:none}
+  .brand{padding:10px 8px}
+  .brand .crown-wrap{width:64px;height:54px}
+  .bname{font-size:18px}
+  .snav button{height:48px}
+}

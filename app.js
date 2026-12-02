@@ -496,12 +496,13 @@ function render(anim) {
   if (st.page === "rates") updConv();
 }
 function go(p) { if (p === "more") { openSide(); return; } st.page = p; st.confirm = null; st.alerts = false; closeSide(); render(); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); }
-function openSide() { $("side").classList.add("open"); $("scrim").hidden = false; }
-function closeSide() { $("side").classList.remove("open"); $("scrim").hidden = true; }
+function lockScroll() { document.body.classList.toggle("lock", $("side").classList.contains("open") || !$("ov").hidden); }
+function openSide() { $("side").classList.add("open"); $("scrim").hidden = false; $("side").scrollTop = 0; lockScroll(); }
+function closeSide() { $("side").classList.remove("open"); $("scrim").hidden = true; lockScroll(); }
 
 // ---------- modals ----------
-function openModal(html) { $("modal").innerHTML = html; $("ov").hidden = false; mountCrowns($("modal")); const f = $("modal").querySelector("input"); if (f && matchMedia("(pointer:fine)").matches) setTimeout(() => f.focus(), 80); }
-function closeModal() { $("ov").hidden = true; $("modal").innerHTML = ""; }
+function openModal(html) { $("modal").innerHTML = html; $("ov").hidden = false; lockScroll(); mountCrowns($("modal")); const f = $("modal").querySelector("input"); if (f && matchMedia("(pointer:fine)").matches) setTimeout(() => f.focus(), 80); }
+function closeModal() { $("ov").hidden = true; $("modal").innerHTML = ""; lockScroll(); }
 function txModal(type, date) { st.type = type || "exp"; st.cat = st.type === "exp" ? "food" : "salary"; st.mdate = date || today(); drawTxModal(""); setTimeout(() => $("fAmt") && $("fAmt").focus(), 100); }
 function drawTxModal(amt) {
   const L = st.type === "exp" ? EXP : INC;

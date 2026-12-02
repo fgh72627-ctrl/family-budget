@@ -1,5 +1,5 @@
 // Офлайн-кэш оболочки приложения. Данные из Supabase не кэшируются.
-const CACHE = "bagato-v2";
+const CACHE = "bagato-v3";
 const FILES = ["./", "./index.html", "./style.css", "./recipes.js", "./app.js", "./config.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
